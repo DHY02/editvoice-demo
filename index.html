@@ -193,6 +193,10 @@
         margin: 0;
       }
 
+      .decoder-comparison-group { margin-top: 24px; }
+      .decoder-comparison-group h3 { margin-bottom: 6px; }
+      .decoder-comparison-group .audio-table th { white-space: normal; }
+
       footer {
         margin-top: 36px;
         padding-top: 14px;
@@ -246,12 +250,27 @@
           <h2 id="consistency-title">Analysis of Local Prompt Consistency in CPS</h2>
           <div id="prompt-consistency" class="samples"></div>
         </section>
+
+        <section id="acoustic-decoder-comparison" aria-labelledby="acoustic-decoder-comparison-title">
+          <h2 id="acoustic-decoder-comparison-title">Acoustic Decoder Comparison</h2>
+          <p class="abstract">We compare the original CosyVoice 2 acoustic decoder with the acoustic decoder used in EditVoice for speech editing, using identical edited semantic tokens and preserving the same source Mel regions. The latter combines a CFM fine-tuned on 350 hours of GigaSpeech with the Kimi-Audio BigVGAN vocoder. The following paired examples illustrate differences in acoustic reconstruction under challenging recording conditions.</p>
+
+          <section class="decoder-comparison-group" aria-labelledby="decoder-background-noise-title">
+            <h3 id="decoder-background-noise-title">Speech with Background Noise</h3>
+            <div id="decoder-background-noise" class="samples"></div>
+          </section>
+
+          <section class="decoder-comparison-group" aria-labelledby="decoder-low-recording-quality-title">
+            <h3 id="decoder-low-recording-quality-title">Speech with Low Recording Quality</h3>
+            <div id="decoder-low-recording-quality" class="samples"></div>
+          </section>
+        </section>
       </main>
 
       <footer>EditVoice</footer>
     </div>
 
-    <script src="assets/data/demo-data.js?v=2"></script>
+    <script src="assets/data/demo-data.js?v=3"></script>
     <script>
       const demo = window.editVoiceDemo;
 
@@ -394,12 +413,38 @@
         });
       }
 
+      function renderAcousticDecoderComparison(root, samples) {
+        samples.forEach((sample) => {
+          const article = document.createElement("article");
+          article.className = "sample";
+          const audioDir = `assets/audio/acoustic-decoder-comparison/${sample.id}`;
+          article.append(
+            segmentedTextLine("Source Text", sample.sourceSegments),
+            segmentedTextLine("Edited Text", sample.targetSegments),
+            audioTable([
+              { label: "Original Speech", audio: `${audioDir}/source.wav` },
+              { label: "Original CosyVoice 2 Acoustic Decoder", audio: `${audioDir}/cosyvoice2.wav` },
+              { label: "EditVoice Acoustic Decoder", audio: `${audioDir}/editvoice.wav` }
+            ])
+          );
+          root.append(article);
+        });
+      }
+
       appendTextList(document.querySelector("#authors"), demo.paper.authors);
       appendTextList(document.querySelector("#affiliations"), demo.paper.affiliations);
       document.querySelector("#summary").textContent = demo.paper.summary;
       renderSeedTTS();
       renderRealEdit();
       renderPromptConsistency();
+      renderAcousticDecoderComparison(
+        document.querySelector("#decoder-background-noise"),
+        demo.acousticDecoderComparison.backgroundNoise
+      );
+      renderAcousticDecoderComparison(
+        document.querySelector("#decoder-low-recording-quality"),
+        demo.acousticDecoderComparison.lowRecordingQuality
+      );
     </script>
   </body>
 </html>

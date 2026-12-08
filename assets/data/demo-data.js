@@ -1094,5 +1094,57 @@ window.editVoiceDemo = {
         }
       ]
     }
-  ]
+  ],
+  "acousticDecoderComparison": {
+    "backgroundNoise": [
+      {
+        "id": "YOU1000000113_S0000034",
+        "sourceSegments": [
+          { "text": "that's a bomb and that's a good sign from him. he got fully extended on it. knew it as soon as that ball left." }
+        ],
+        "targetSegments": [
+          { "text": "that's a bomb and that's a good sign from him. he " },
+          { "text": "clearly signalled and made the play happen", "emphasis": true },
+          { "text": " as soon as that ball left." }
+        ]
+      },
+      {
+        "id": "YOU1000000115_S0000104",
+        "sourceSegments": [
+          { "text": "the total amount of credit " },
+          { "text": "in the united states", "emphasis": true },
+          { "text": " is about fifty trillion dollars and the total amount of money is only about three trillion dollars." }
+        ],
+        "targetSegments": [
+          { "text": "the total amount of credit is about fifty trillion dollars and the total amount of money is only about three trillion dollars." }
+        ]
+      }
+    ],
+    "lowRecordingQuality": [
+      {
+        "id": "YOU1000000124_S0000174",
+        "sourceSegments": [
+          { "text": "so people in symbolic era. i mean we all agree that symbols come in and symbols come out, okay." }
+        ],
+        "targetSegments": [
+          { "text": "so people in symbolic era. i mean we all agree that " },
+          { "text": "signals go", "emphasis": true },
+          { "text": " in and symbols come out, okay." }
+        ]
+      },
+      {
+        "id": "YOU1000000124_S0000157",
+        "sourceSegments": [
+          { "text": "here's a bullet train and your lashes the bullet train probably occupies less than ten percent of the pixels. the building in the background is much bigger." }
+        ],
+        "targetSegments": [
+          { "text": "here's a bullet train " },
+          { "text": "station", "emphasis": true },
+          { "text": " and your lashes the bullet train probably occupies " },
+          { "text": "only about", "emphasis": true },
+          { "text": " ten percent of the pixels. the building in the background is much bigger." }
+        ]
+      }
+    ]
+  }
 };
